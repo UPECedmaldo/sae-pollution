@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUAL'AIR - Statistiques</title>
+    <!-- Ajoutez les liens vers les bibliothèques ou styles nécessaires ici -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link flex href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='statistiques.css') }}">
+</head>
+<body>
+    {% include 'nav_template2.html' %}
+    <section class="histogramme">
+        <article>
+            <h1>Statistiques des Polluants</h1>
+            <p>
+                Bienvenue dans notre section Statistiques des Polluants. 
+                Explorez des analyses pointues et des graphiques informatifs 
+                pour une compréhension précise de l'impact environnemental.
+            </p>
+            <br>
+            <h2>Statistiques par Polluant</h2>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Polluant</th>
+                        <th>Moyenne</th>
+                        <th>Écart-type</th>
+                        <th>Minimum</th>
+                        <th>Maximum</th>
+                    </tr>
+                </thead>
+                <br>
+                <tbody>
+                    {% for polluant, stats in stats_par_polluant.iterrows() %}
+                        <tr>
+                            <td>{{ polluant }}</td>
+                            <td>{{ stats['mean'] }}</td>
+                            <td>{{ stats['std'] }}</td>
+                            <td>{{ stats['min'] }}</td>
+                            <td>{{ stats['max'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <br><br>    
+    
+            <h2>Boîtes à Moustaches des Polluants</h2>
+            <div class="moustache_img">
+                <img src="{{ img_bytes }}" alt="Boîtes à Moustaches des Polluants">
+            </div>
+        </article>
+    </section>
+    <!-- Ajoutez d'autres éléments HTML ou styles selon vos besoins -->
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUAL'AIR - Filtrer les données</title>
+    <link rel="icon" href="../static/QualAIR_2.png">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link flex href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='filtre.css') }}">
+</head>
+<body>
+    {% include 'nav_template2.html' %}
+
+    <section>
+        <article>
+            <h1>ZAS - Sites les plus polluants</h1>
+            <br>
+            <p>
+                Ici, vous pourriez voir les sites des Zas avec les taux de pollution 
+                les plus grandes, dans chaque Zas, dans notre pays et hexagone, la FRANCE !
+            </p>
+            <p class="warning">
+                <b>ATTENTION</b>, la marge de donnée se trouve entre le <b><u>01-01-2023</u></b> et le <b><u>31-01-2023</u></b>.
+            </p>
+
+            <form action="/filtre" method="post">
+                <label for="zas">Sélectionnez la ZAS:</label>
+                <select name="zas" id="zas" required>
+                        <option value="">Choisir une ZAS...</option>
+                        {% for code_zas, Zas in zas_options %}
+                            <option value="{{ code_zas}}">{{ Zas }}</option>
+                        {% endfor %}
+                </select>
+                <input type="submit" value="Rechercher">
+            </form>
+            
+            {% if results %}
+                <p>Des résultats ont été trouvés.</p>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Nom de Zas</th>
+                            <th>Nom du site</th>
+                            <th>Date de début</th>
+                            <th>Date de fin</th>
+                            <th>Nom du polluant</th>
+                            <th>Valeur</th>
+                            <th>Valeur brute</th>
+                            <th>Unité de mesure</th>
+                            <th>Code de qualité</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in results %}
+                            <tr>
+                                <td>{{ row.Zas }}</td>
+                                <td>{{ row.nom_site }}</td>
+                                <td>{{ row.date_debut }}</td>
+                                <td>{{ row.date_fin }}</td>
+                                <td>{{ row.nom_polluant }}</td>
+                                <td>{{ row.valeur }}</td>
+                                <td>{{ row.valeur_brute }}</td>
+                                <td>{{ row.unite_mesure }}</td>
+                                <td>{{ row.code_qualite }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            {% else %}
+                <p>Aucun résultat trouvé.</p>
+            {% endif %}
+        </article>
+    </section>
+</body>

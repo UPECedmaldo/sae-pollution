@@ -1,0 +1,73 @@
+
+<!-- result_histogramme.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUAL'AIR - Histogramme</title>
+    <!-- Ajoutez les liens vers les bibliothèques ou styles nécessaires ici -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link flex href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='histogramme.css') }}">
+</head>
+<body>
+    {% include 'nav_template2.html' %}
+    <section class="histogramme">
+        
+        <article class="grand_t">
+            <h1>Histogramme des Moyennes des Polluants</h1>
+            <div>
+                <p>L'histogramme des moyennes des polluants offre une représentation visuelle captivante de 
+                la distribution des concentrations moyennes de divers polluants atmosphériques. Les axes du 
+                graphique présentent les valeurs moyennes, tandis que la hauteur des barres indique la fréquence 
+                ou l'occurrence de chaque plage de moyennes.</p>
+            </div>
+
+            <!-- Ajout du nom du ZAS sélectionné -->
+            <h5>La Zone Administrative de Surveillance que vous avez sélectionnée est : {{ selected_zas_name }}</h5>
+            <!-- Ajout des dates de début et de fin sélectionnées -->
+            <h5>Du {{ selected_start_date }} Janvier 2023 au {{ selected_end_date }} Janvier 2023</h5>
+
+            <div class="affichage">
+                <!-- Ajout du formulaire pour choisir le ZAS -->
+                <form method="POST" action="/histogramme" id="zasForm">
+                    <label for="selected_zas">Choisir un ZAS : </label>
+                    <select name="selected_zas" id="selected_zas">
+                        {% for zas_id, zas_code, zas_name in zas_options %}
+                            <!-- Ajout de l'attribut 'value' pour conserver la sélection -->
+                            <option value="{{ zas_id }}" {% if selected_zas_id == zas_id %}selected{% endif %}>{{ zas_name }}</option>
+                        {% endfor %}
+                    </select>
+                    <br><br>
+                    <label for="start_date">Date de début : </label>
+                    <select name="start_date" id="start_date">
+                        {% for day in range(1, 32) %}
+                            <option value="{{ day }}" {% if selected_start_date == day %}selected{% endif %}>{{ day }}</option>
+                        {% endfor %}
+                    </select>
+                    
+                    <!-- Ajout des champs de sélection pour la date de fin -->
+                    <label for="end_date">Date de fin : </label>
+                    <select name="end_date" id="end_date">
+                        {% for day in range(1, 32) %}
+                            <option value="{{ day }}" {% if selected_end_date == day %}selected{% endif %}>{{ day }}</option>
+                        {% endfor %}
+                    </select>
+                    <br><br>
+                    <!-- Notez que le type du bouton est maintenant "submit" -->
+                    <button type="submit" id="submitZasForm">Afficher l'histogramme</button>
+                </form>
+
+                
+
+                <div class="img">
+                    <img src="{{ histogram_image }}" alt="Histogramme des Moyennes des Polluants">
+                </div>
+            </div>
+
+        </article>
+    </section>
+</body>
+</html>

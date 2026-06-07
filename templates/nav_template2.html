@@ -1,0 +1,134 @@
+<nav class="sidebar locked">
+    <div class="logo_items flex">
+        <span class="nav_image">
+            <img src="../static/QualAIR_2.png" alt="logo_img" />
+        </span>
+        <span class="logo_name">QUAL'AIR</span>
+        <i class="bx bx-lock-alt" id="lock-icon" title="Unlock Sidebar"></i>
+        <i class="bx bx-x" id="sidebar-close"></i>
+    </div>
+
+    <div class="menu_container">
+        <div class="menu_items">
+            <ul class="menu_item">
+                <div class="menu_title flex">              
+                    <span class="title">Presentation</span>
+                    <span class="line"></span>
+                </div>
+                <li class="item">
+                    <a href="{{url_for('accueil')}}" class="link flex">
+                        <i class="bx bx-home-alt"></i>
+                        <span>Accueil</span>
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="menu_item">
+                <div class="menu_title flex">
+                    <span class="title">Données</span>
+                    <span class="line"></span>
+                </div>
+                <li class="item">
+                    <a href="{{url_for('afficher_tables')}}" class="link flex">
+                        <i class="bx bx-coin-stack"></i>
+                        <span>BD QUAL'AIR</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="{{url_for('filtre')}}" class="link flex">
+                        <i class="bx bx-slider-alt"></i>
+                        <span>Filtre de Données</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="{{url_for('histogramme')}}" class="link flex">
+                        <i class="bx bx-bar-chart"></i>
+                        <span>Histogramme</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="{{url_for('statistiques_polluants')}}" class="link flex">
+                        <i class="bx bx-pie-chart-alt-2"></i>
+                        <span>Statistiques</span>
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="menu_item">
+                <div class="menu_title flex">
+                    <span class="title">Parametres</span>
+                    <span class="line"></span>
+                </div>
+                <li class="item">
+                    <a href="{{url_for('apropos')}}" class="link flex">
+                        <i class="bx bx-flag"></i>
+                        <span>A Propos</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar_profile flex">
+            <span class="nav_image">
+                <img src="../static/snap.png" alt="logo_img" />
+            </span>
+            <div class="data_text">
+                <span class="name">SDE Environement</span>
+                <span class="email">sde@gmail.com</span>
+            </div>
+        </div>
+    </div>
+</nav>
+<script>
+    // Selecting the sidebar and buttons
+const sidebar = document.querySelector(".sidebar");
+const sidebarOpenBtn = document.querySelector("#sidebar-open");
+const sidebarCloseBtn = document.querySelector("#sidebar-close");
+const sidebarLockBtn = document.querySelector("#lock-icon");
+
+// Function to toggle the lock state of the sidebar
+const toggleLock = () => {
+sidebar.classList.toggle("locked");
+// If the sidebar is not locked
+if (!sidebar.classList.contains("locked")) {
+sidebar.classList.add("hoverable");
+sidebarLockBtn.classList.replace("bx-lock-alt", "bx-lock-open-alt");
+} else {
+sidebar.classList.remove("hoverable");
+sidebarLockBtn.classList.replace("bx-lock-open-alt", "bx-lock-alt");
+}
+};
+
+// Function to hide the sidebar when the mouse leaves
+const hideSidebar = () => {
+if (sidebar.classList.contains("hoverable")) {
+sidebar.classList.add("close");
+}
+};
+
+// Function to show the sidebar when the mouse enter
+const showSidebar = () => {
+if (sidebar.classList.contains("hoverable")) {
+sidebar.classList.remove("close");
+}
+};
+
+// Function to show and hide the sidebar
+const toggleSidebar = () => {
+sidebar.classList.toggle("close");
+};
+
+// If the window width is less than 800px, close the sidebar and remove hoverability and lock
+if (window.innerWidth < 800) {
+sidebar.classList.add("close");
+sidebar.classList.remove("locked");
+sidebar.classList.remove("hoverable");
+}
+
+// Adding event listeners to buttons and sidebar for the corresponding actions
+sidebarLockBtn.addEventListener("click", toggleLock);
+sidebar.addEventListener("mouseleave", hideSidebar);
+sidebar.addEventListener("mouseenter", showSidebar);
+sidebarOpenBtn.addEventListener("click", toggleSidebar);
+sidebarCloseBtn.addEventListener("click", toggleSidebar);
+</script>

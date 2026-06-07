@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUAL'AIR - Bases de Données</title>
+    <link rel="icon" href="../static/QualAIR_2.png">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link flex href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+
+<body>
+    {% include 'nav_template2.html' %}
+    <section>
+        <article>
+            <div class="title">
+                <h1>Base de données QUAL'AIR</h1>
+            </div>
+            <p>
+                Ici, vous retrouverez l'ensemble des données de chaque table. 
+                Pour faire simple, vous avez accès à la Base de Données QUAL'AIR
+                en libre service.
+            </p>
+            <p>
+                Seul une limite sera imposé, le nombre de données partagés. 
+                En effet, nous avons + de 1 millions de données dans la table Mesure, 
+                ce qui bloque la page.
+            </p>
+            <div class="table_and_research">
+                <form action="/afficher_tables" method="post">
+                    <label for="tableSelect">Choississez une table</label>
+                    <select name="table_name" id="tableSelect" required>
+                        <option value="" disabled selected>Sélectionnez une option</option>
+                        <option value="Site">Site</option>
+                        <option value="Zas">Zas</option>
+                        <option value="Organisme">Organisme</option>
+                        <option value="Polluant">Polluant</option>
+                        <option value="Mesure">Mesure</option>
+                    </select>
+                    <input type="submit" value="Afficher">
+                </form>
+    
+                <form action="/afficher_tables" method="post" id="research">
+                    <label for="tableSelect">Choisissez une table</label>
+                    <input type="text" name="search_query" id="searchQuery" placeholder="Recherche en temps réel...">
+                </form>
+            </div>
+
+            {% if column_config %}
+                <div class="title-table">
+                    <h1>Données de la table {{table_name}}</h1>
+                </div>
+                <table id="tableau" class="table table-striped">
+                    <tr>
+                        {% for column in column_config[table_name] %}
+                             <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+
+                    {% for row in table_data.itertuples() %}
+                    <tr>                    
+                        {% for column in table_data.columns %}
+                            <td>{{ row[column] }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p>Aucune donnée à afficher. Veuillez sélectionner une table.</p>
+            {% endif %}
+        </article>
+
+    </section>
+</body>
+<script>
+    // JavaScript pour déclencher la recherche en temps réel
+    document.getElementById("searchQuery").addEventListener("input", function () {
+        filtrerEnTempsReel();
+    });
+
+    function filtrerEnTempsReel() {
+        var filtre, tableau, lignes, cellules, enTetes, i, j, texte;
+        filtre = document.getElementById("searchQuery").value.toUpperCase();
+        tableau = document.getElementById("tableau");
+        lignes = tableau.getElementsByTagName("tr");
+
+        for (i = 1; i < lignes.length; i++) {  // Commencez à i = 1 pour exclure la première ligne (en-têtes)
+            cellules = lignes[i].getElementsByTagName("td");
+            var correspondance = false;
+
+            for (j = 0; j < cellules.length; j++) {
+                texte = cellules[j].textContent.toUpperCase();
+
+                if (texte.indexOf(filtre) > -1) {
+                    correspondance = true;
+                    break;  // S'il y a une correspondance dans n'importe quelle cellule, arrêtez la recherche
+                }
+            }
+
+            if (correspondance) {
+                lignes[i].style.display = "";
+            } else {
+                lignes[i].style.display = "none";
+            }
+        }
+
+        // Appliquer le même filtre aux en-têtes de colonnes
+        enTetes = tableau.getElementsByTagName("th");
+
+        for (i = 0; i < enTetes.length; i++) {
+            texte = enTetes[i].textContent.toUpperCase();
+
+            if (texte.indexOf(filtre) > -1) {
+                enTetes[i].style.display = "";
+            } else {
+                enTetes[i].style.display = "table-cell";  // Assurez-vous que les en-têtes restent visibles
+            }
+        }
+    }
+
+
+</script>
+</html>
